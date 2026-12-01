@@ -20,6 +20,12 @@ class TemplateSelector extends Extension
     /** Optional render identifier => label map, configured on the page class. */
     private static $template_selector_templates = [];
 
+    public function updateCMSFields(FieldList $fields)
+    {
+        // SiteTree scaffolds every DB column into Root.Main; Layout is edited in Root.Settings instead.
+        $fields->removeByName('Template');
+    }
+
     public function updateSettingsFields(FieldList $fields)
     {
         // LeftAndMain replaces SSViewer's themes with the CMS themes. The editor
